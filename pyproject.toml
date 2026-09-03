@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "navcom-oidc"
+version = "1.0.0"
+description = "Sign in with NAVCOM — PKCE S256, token, userinfo/me, refresh rotation."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "Wild Knight Squadron" }]
+keywords = ["navcom", "oidc", "oauth", "pkce", "star-citizen"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://navcom.ai/developers"
+Documentation = "https://navcom.ai/docs#navcom-id"
+Repository = "https://github.com/Wild-Knight-Squadron/navcom-oidc-python"
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
