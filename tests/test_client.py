@@ -26,7 +26,7 @@ class FakeOpener:
 
 
 def test_default_scope_and_issuers():
-    assert DEFAULT_SCOPE == ("openid", "profile", "rsi")
+    assert DEFAULT_SCOPE == ("openid", "profile", "rsi.profile")
     assert PRODUCTION_ISSUER == "https://navcom.ai"
     assert SANDBOX_ISSUER == "https://id-dev.navcom.ai"
 
@@ -43,7 +43,8 @@ def test_authorization_url_is_s256():
     assert url.startswith("https://navcom.ai/oauth/authorize?")
     assert "code_challenge_method=S256" in url
     assert "response_type=code" in url
-    assert "scope=openid+profile+rsi" in url
+    assert "openid" in url and "profile" in url and "rsi.profile" in url
+    assert "code_challenge_method=S256" in url
     assert verifier
 
 

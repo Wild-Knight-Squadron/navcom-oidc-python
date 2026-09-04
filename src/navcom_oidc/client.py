@@ -12,7 +12,7 @@ from .pkce import create_pkce_pair
 
 PRODUCTION_ISSUER = "https://navcom.ai"
 SANDBOX_ISSUER = "https://id-dev.navcom.ai"
-DEFAULT_SCOPE = ("openid", "profile", "rsi")
+DEFAULT_SCOPE = ("openid", "profile", "rsi.profile")
 
 
 class NavcomOIDCError(Exception):
